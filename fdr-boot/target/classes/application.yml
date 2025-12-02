@@ -1,0 +1,33 @@
+server:
+  port: 8088
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/quartzdb;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+  sql:
+    init:
+      mode: always
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: always
+    scheduler-name: payment-scheduler
+    properties:
+      org:
+        quartz:
+          threadPool:
+            threadCount: 8
+  cloud:
+    compatibility-verifier:
+      enabled: false
+downstream:
+  url: http://localhost:8088/pain001
+  base-url: http://localhost:8088

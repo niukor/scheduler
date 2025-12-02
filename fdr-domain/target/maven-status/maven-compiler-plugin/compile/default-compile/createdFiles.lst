@@ -1,0 +1,6 @@
+com\fdr\payments\model\RecurringPaymentRequest.class
+com\fdr\payments\model\PaymentDetails.class
+com\fdr\payments\spi\PaymentSubmissionClient.class
+com\fdr\payments\spi\ExecutionLogger.class
+com\fdr\payments\spi\PaymentMessageGenerator.class
+com\fdr\payments\model\PaymentRequest.class

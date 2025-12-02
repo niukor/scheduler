@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.fdr.payments.quartz.PaymentJobTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.978 s -- in com.fdr.payments.quartz.PaymentJobTest
