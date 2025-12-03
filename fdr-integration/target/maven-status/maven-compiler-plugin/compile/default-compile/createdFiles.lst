@@ -1,6 +1,0 @@
-com\fdr\payments\support\DownstreamApi.class
-com\fdr\payments\support\DownstreamClient.class
-com\fdr\payments\support\Pain001Generator.class
-com\fdr\payments\persistence\PaymentScheduleRepository.class
-com\fdr\payments\support\SpringContextHolder.class
-com\fdr\payments\persistence\ExecutionLogRepository.class
