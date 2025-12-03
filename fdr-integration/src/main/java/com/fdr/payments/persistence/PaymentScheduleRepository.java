@@ -87,4 +87,43 @@ public class PaymentScheduleRepository {
   private BigDecimal toScale(BigDecimal v) {
     return v == null ? null : v.setScale(2, RoundingMode.HALF_UP);
   }
+
+  public PaymentDetails findDetailsByJobId(String jobId) {
+    String sql = "SELECT debtor_name, debtor_iban, creditor_name, creditor_iban, amount, currency, end_to_end_id FROM payment_schedule WHERE job_id = ? ORDER BY created_at DESC LIMIT 1";
+    return jdbcTemplate.query(sql, new Object[]{jobId}, rs -> {
+      if (!rs.next()) return null;
+      PaymentDetails d = new PaymentDetails();
+      d.setDebtorName(rs.getString(1));
+      d.setDebtorIban(rs.getString(2));
+      d.setCreditorName(rs.getString(3));
+      d.setCreditorIban(rs.getString(4));
+      java.math.BigDecimal amt = rs.getBigDecimal(5);
+      d.setAmount(amt);
+      d.setCurrency(rs.getString(6));
+      d.setEndToEndId(rs.getString(7));
+      return d;
+    });
+  }
+
+  public PaymentDetails findDetailsByEndToEndId(String endToEndId) {
+    String sql = "SELECT debtor_name, debtor_iban, creditor_name, creditor_iban, amount, currency, end_to_end_id FROM payment_schedule WHERE end_to_end_id = ? ORDER BY created_at DESC LIMIT 1";
+    return jdbcTemplate.query(sql, new Object[]{endToEndId}, rs -> {
+      if (!rs.next()) return null;
+      PaymentDetails d = new PaymentDetails();
+      d.setDebtorName(rs.getString(1));
+      d.setDebtorIban(rs.getString(2));
+      d.setCreditorName(rs.getString(3));
+      d.setCreditorIban(rs.getString(4));
+      java.math.BigDecimal amt = rs.getBigDecimal(5);
+      d.setAmount(amt);
+      d.setCurrency(rs.getString(6));
+      d.setEndToEndId(rs.getString(7));
+      return d;
+    });
+  }
+
+  public String findJobIdByEndToEndId(String endToEndId) {
+    String sql = "SELECT job_id FROM payment_schedule WHERE end_to_end_id = ? ORDER BY created_at DESC LIMIT 1";
+    return jdbcTemplate.query(sql, new Object[]{endToEndId}, rs -> rs.next() ? rs.getString(1) : null);
+  }
 }

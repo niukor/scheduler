@@ -31,3 +31,5 @@ spring:
 downstream:
   url: http://localhost:8088/pain001
   base-url: http://localhost:8088
+retry:
+  max-attempts: 3
